@@ -1,0 +1,10 @@
+no link 5 days, rest 30 min, 1 talks of 40: agreed rule 33%, with joint odds 0%
+no link 5 days, rest 80 min, 1 talks of 40: agreed rule 7%, with joint odds 0%
+no link 5 days, rest 30 min, 2 talks of 24: agreed rule 4%, with joint odds 0%
+no link 8 days, rest 30 min, 1 talks of 40: agreed rule 10%, with joint odds 0%
+no link 5 days, rest 30 min, 6 talks of 12: agreed rule 0%, with joint odds 0%
+LINK    5 days, rest 30 min, 1 talks of 40: agreed rule 100%, with joint odds 0%
+LINK    5 days, rest 30 min, 2 talks of 24: agreed rule 100%, with joint odds 0%
+LINK    8 days, rest 30 min, 2 talks of 24: agreed rule 100%, with joint odds 0%
+LINK    5 days, rest 30 min, 6 talks of 12: agreed rule 100%, with joint odds 86%
+LINK    5 days, rest 80 min, 2 talks of 24: agreed rule 100%, with joint odds 26%
