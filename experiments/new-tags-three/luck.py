@@ -1,4 +1,4 @@
-"""How often prediction 3 reads HOLDS: the rule settled in #2447, and the same with joint odds of .05 or less added. Made-up dates, 200 sets a line.
+"""How often prediction 3 reads HOLDS: by its first rule alone, and with the joint odds that #2447 asks for since 24 December 2026. Made-up dates, 200 sets a line.
 
   luck.py         under a minute on eight cores
 """
@@ -7,7 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np, three as T, three_test as S
 def one(a):
     days,rest,talks,size,link,seed=a; rng=np.random.default_rng([seed,talks,size,rest,days,link]); C,M,h,d,_=S.world(rng,days,longer=0.,steep=False,asleep=bool(link),rest=rest,talks=talks,size=size)
-    by=T.third(C,M,h,d); w=T.third_verdict(by)=="HOLDS"; return w, w and T.together(by)<=.05
+    by=T.third(C,M,h,d); w=T.third_verdict(by); return w in ("HOLDS","NOT SHOWN"), w=="HOLDS"
 if __name__=="__main__":
     N=200; cells=[(5,900,1,40,0),(5,2400,1,40,0),(5,900,2,24,0),(8,900,1,40,0),(5,900,6,12,0),(5,900,1,40,1),(5,900,2,24,1),(8,900,2,24,1),(5,900,6,12,1),(5,2400,2,24,1)]
     with ProcessPoolExecutor(8) as p: x=np.array(list(p.map(one,[(*c,k) for c in cells for k in range(N)],chunksize=10))).reshape(len(cells),N,2).mean(1)

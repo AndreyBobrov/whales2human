@@ -28,7 +28,7 @@ import new_tags as first
 
 FROZEN = "bfa52259bf144dfc02e94ef293c12ec09c71c4f6d2a5a2fffa571be1cb235da8"
 Q = "1+1+3", "5R1"
-UP, LEAST, DATES = 20, 10, 4        # settled with @boris-timofeenko in #2447 on 24 December 2026: calls going up, calls expected in rests, dates that count
+UP, LEAST, DATES, ODDS = 20, 10, 4, .05        # settled with @boris-timofeenko in #2447 on 24 December 2026: calls going up, calls expected in rests, dates that count, joint odds
 
 
 def table(path, need):
@@ -168,8 +168,13 @@ def together(by):
 
 
 def third_verdict(by):
+    """The wording of silent-sleep.md: few calls in rests on 80 % of the dates, rounded up, and so few on all of them together seldom by chance."""
     few = [r[0] < .1 * r[1] for r in by.values()]
-    return "TOO FEW DAYS" if len(few) < DATES else "HOLDS" if 5 * sum(few) >= 4 * len(few) else "FAILS"      # 80 % of the dates, rounded up
+    if len(few) < DATES:
+        return "TOO FEW DAYS"
+    if 5 * sum(few) < 4 * len(few):
+        return "FAILS"
+    return "HOLDS" if together(by) <= ODDS else "NOT SHOWN"
 
 
 def report(C, M, heard, day, lost):
@@ -198,9 +203,10 @@ def report(C, M, heard, day, lost):
     for i, (n, e, none, of, minutes) in enumerate(by.values(), 1):
         say(f"day {i}: {n} codas in {minutes:.0f} min of rest, {e:.0f} expected of {of}, so few by chance in {none:.1%}")
     if by:
-        say(f"all days together by chance p = {together(by):.1g}. It has no vote")
-    say(f"VERDICT: {third_verdict(by)}")
-    return word, third_verdict(by)
+        say(f"so few on all these days together by chance: p = {together(by):.2g}. HOLDS needs {ODDS} or less")
+    last = third_verdict(by)
+    say(f"VERDICT: {last}" + (". Few codas in rests, but that could be luck" if last == "NOT SHOWN" else ""))
+    return word, last
 
 
 if __name__ == "__main__":

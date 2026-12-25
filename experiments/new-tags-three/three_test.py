@@ -67,6 +67,18 @@ def main():
         luck = words(rng, 60, longer=0., steep=False, asleep=False, rest=rest, talks=talks)[2]
         print(f"   prediction 3 with no link, {2 * rest / 60:.0f} minutes of rest and {talks} talks a day: {luck:.0%}")
 
+    by = lambda *odds, codas=0: {i: (codas if i < bad else 0, 20., p, 40, 30.) for i, p in enumerate(odds)}
+    for want, bad, days in (("TOO FEW DAYS", 0, (.01,) * 3), ("HOLDS", 0, (.01,) * 4), ("HOLDS", 1, (.01,) * 5), ("FAILS", 1, (.01,) * 4), ("FAILS", 2, (.01,) * 6),
+                            ("NOT SHOWN", 0, (.3,) * 5), ("HOLDS", 0, (.143,) * 4), ("NOT SHOWN", 0, (.145,) * 4)):       # four equal odds give .05 at .1439
+        assert T.third_verdict(by(*days, codas=2)) == want, (want, days)      # 2 is a tenth of 20, and it must be under a tenth
+    print("prediction 3, each of its four words where it belongs: ok")
+    seen = {}
+    for link in (True, False):                                           # one long talk a day lies in a rest or outside it as a whole
+        seen[link] = [T.third_verdict(T.third(*world(rng, 5, longer=0., steep=False, asleep=link, talks=1, size=40)[:4])) for _ in range(60)]
+        assert "HOLDS" not in seen[link]
+    assert set(seen[True]) == {"NOT SHOWN"} and {"NOT SHOWN", "FAILS"} == set(seen[False])
+    print(f"one long talk a day never reads HOLDS: ok. With no link {np.mean([w == 'NOT SHOWN' for w in seen[False]]):.0%} of worlds pass the first rule by luck")
+
     C, M, heard, day, P = world(rng, longer=.29, steep=True, asleep=True)
     awake = {t: ~np.isin(P[t], (5, 7)) for t in M}                       # whoever marked the codas skipped the rests
     assert not T.third(C, M, awake, day), "rests nobody listened to must not count"
