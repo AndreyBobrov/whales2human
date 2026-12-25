@@ -1,0 +1,6 @@
+places differ by 0.0, the closer caller adds calls: closer 0% 5% 24% 84% 99% | wrong side with no difference 0.0%
+places differ by 0.0, the closer caller changes calling either way: closer 0% 2% 14% 54% 82% | wrong side with no difference 0.0%
+places differ by 0.3, the closer caller adds calls: closer 0% 6% 23% 74% 96% | wrong side with no difference 0.0%
+places differ by 0.3, the closer caller changes calling either way: closer 0% 2% 9% 47% 75% | wrong side with no difference 0.0%
+places differ by 0.6, the closer caller adds calls: closer 2% 7% 17% 47% 80% | wrong side with no difference 0.0%
+places differ by 0.6, the closer caller changes calling either way: closer 0% 4% 7% 25% 51% | wrong side with no difference 0.0%
